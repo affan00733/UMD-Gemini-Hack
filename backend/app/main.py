@@ -132,7 +132,7 @@ def get_genai_client() -> "genai.Client":
 
     The client configuration is derived from environment variables. To use
     Vertex AI you can set GOOGLE_GENAI_USE_VERTEXAI=true, GOOGLE_CLOUD_PROJECT
-    and GOOGLE_CLOUD_LOCATION. See README.md for details.
+    and GOOGLE_CLOUD_LOCATION. See README_backend.md for details.
     """
     if genai is None:
         raise RuntimeError(
@@ -179,7 +179,12 @@ async def call_gemini(prompt: str, model_name: str = DEFAULT_GEMINI_MODEL) -> st
     Returns the model response text. Errors are logged and propagated as
     readable messages for upstream handling.
     """
-    client = get_genai_client()
+    try:
+        client = get_genai_client()
+    except Exception as exc:
+        logging.error("Gemini client init failed: %s", exc)
+        # Return empty JSON so caller can decide on fallback
+        return "{}"
     try:
         # Enforce JSON output via response_mime_type when supported
         gen_cfg = None
@@ -434,7 +439,23 @@ async def triage(request: TriageRequest) -> TriageResponse:
         return plan
 
     # Run agent flow to validate and collect artifacts
-    bundle = agents.run_triage_flow(request.query, profile.model_dump() if profile else None, data)
+    try:
+        bundle = agents.run_triage_flow(request.query, profile.model_dump() if profile else None, data)
+    except Exception as e:
+        logging.warning("Agent pipeline failed: %s; using conservative fallback plan.", e)
+        plan = _mock_plan()
+        enc_id = str(uuid4())
+        _encounters[enc_id] = {
+            "id": enc_id,
+            "request": request.model_dump(),
+            "profile": profile.model_dump() if profile else None,
+            "artifacts": {"symptom": None, "context": None, "evidence": evidence, "explanation": plan.model_dump()},
+        }
+        try:
+            db.persist_encounter(enc_id, plan.urgency, {"explanation": plan.model_dump()})
+        except Exception as pe:
+            logging.warning("DB persist failed: %s", pe)
+        return plan
 
     # Persist encounter in-memory
     enc_id = str(uuid4())

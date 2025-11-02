@@ -1,5 +1,5 @@
-import { initializeApp } from "firebase/app"
-import { getAuth } from "firebase/auth"
+import { initializeApp, type FirebaseApp } from "firebase/app"
+import { getAuth, type Auth } from "firebase/auth"
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -22,16 +22,10 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
   throw new Error("Firebase configuration not found. Please check your environment variables.")
 }
 
-let app
-let auth
+// Initialize Firebase app and auth with explicit types
+const app: FirebaseApp = initializeApp(firebaseConfig)
+const auth: Auth = getAuth(app)
 
-try {
-  app = initializeApp(firebaseConfig)
-  auth = getAuth(app)
-  console.log("[Sanare] Firebase initialized successfully")
-} catch (error) {
-  console.error("[Sanare] Firebase initialization error:", error)
-  throw error
-}
+console.log("[Sanare] Firebase initialized successfully")
 
 export { app, auth }
