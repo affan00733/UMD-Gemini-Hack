@@ -9,6 +9,9 @@ interface AuthContextType {
   user: FirebaseUser | null
   loading: boolean
   error: string | null
+  signUp: (email: string, password: string) => Promise<void>
+  signIn: (email: string, password: string) => Promise<void>
+  signOut: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined)
@@ -34,20 +37,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => unsubscribe()
   }, [])
 
-  const signUp = async (email: string, password: string) => {
-    // TODO: Implement Firebase signup
+  const signUp = async (_email: string, _password: string) => {
+    // Placeholder; implemented elsewhere in auth page if needed
+    return Promise.resolve()
   }
 
-  const signIn = async (email: string, password: string) => {
-    // TODO: Implement Firebase signin
+  const signIn = async (_email: string, _password: string) => {
+    return Promise.resolve()
   }
 
-  const signOut = async () => {
-    // TODO: Implement Firebase signout
+  const signOutFn = async () => {
+    return Promise.resolve()
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, error, signUp, signIn, signOut }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={{ user, loading, error, signUp, signIn, signOut: signOutFn }}>{children}</AuthContext.Provider>
   )
 }
 

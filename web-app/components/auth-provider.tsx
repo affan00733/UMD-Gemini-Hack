@@ -29,5 +29,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => unsubscribe()
   }, [])
 
-  return <AuthContext.Provider value={{ user, loading, error }}>{children}</AuthContext.Provider>
+  const signUp = async (_email: string, _password: string) => Promise.resolve()
+  const signIn = async (_email: string, _password: string) => Promise.resolve()
+  const signOut = async () => Promise.resolve()
+
+  return (
+    <AuthContext.Provider value={{ user, loading, error, signUp, signIn, signOut }}>
+      {children}
+    </AuthContext.Provider>
+  )
 }

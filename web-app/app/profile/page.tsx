@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { signOut } from "firebase/auth"
 import { auth } from "@/lib/firebase"
+import { saveProfile as saveProfileApi } from "@/lib/api"
 
 export default function ProfilePage() {
   const { user, loading } = useAuth()
@@ -26,6 +27,7 @@ export default function ProfilePage() {
     medicalConditions: "",
   })
   const [initialData, setInitialData] = useState(profileData)
+  const [saveMsg, setSaveMsg] = useState<string | null>(null)
 
   useEffect(() => {
     if (!loading && !user) {
@@ -57,15 +59,49 @@ export default function ProfilePage() {
     }))
   }
 
+  function ageFromDob(dateStr: string): number | undefined {
+    if (!dateStr) return undefined
+    const dob = new Date(dateStr)
+    if (isNaN(dob.getTime())) return undefined
+    const diff = Date.now() - dob.getTime()
+    const ageDt = new Date(diff)
+    return Math.abs(ageDt.getUTCFullYear() - 1970)
+  }
+
   const handleSaveProfile = async () => {
     setIsSaving(true)
+    setSaveMsg(null)
     try {
-      // Simulate saving to database
-      await new Promise((resolve) => setTimeout(resolve, 500))
+      const age = ageFromDob(profileData.dateOfBirth)
+      const allergies = profileData.allergies
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((name) => ({ name }))
+      const meds = profileData.medications
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((name) => ({ name }))
+      const conditions = profileData.medicalConditions
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((name) => ({ name }))
+      await saveProfileApi({
+        age,
+        sex: "unknown",
+        pregnancy_status: "unknown",
+        conditions,
+        meds,
+        allergies,
+      })
       setInitialData(profileData)
-      setIsSaving(false)
+      setSaveMsg("Saved to backend.")
     } catch (error) {
       console.error("Error saving profile:", error)
+      setSaveMsg("Failed to save profile. Is the backend running on http://localhost:8000?")
+    } finally {
       setIsSaving(false)
     }
   }
@@ -244,6 +280,12 @@ export default function ProfilePage() {
                   </Button>
                 )}
               </div>
+
+              {saveMsg && (
+                <div className={`mt-4 text-sm ${saveMsg.startsWith("Failed") ? "text-destructive" : "text-muted-foreground"}`}>
+                  {saveMsg}
+                </div>
+              )}
             </CardContent>
           </Card>
         )}
