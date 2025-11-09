@@ -3,8 +3,10 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import Link from "next/link"
+import { useAuth } from "@/lib/auth-context"
 
 export default function DashboardPage() {
+  const { signOut } = useAuth()
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -22,7 +24,7 @@ export default function DashboardPage() {
             <Link href="/profile">
               <Button variant="ghost">Profile</Button>
             </Link>
-            <Button variant="ghost" onClick={() => (window.location.href = "/")}>
+            <Button variant="ghost" onClick={async () => { await signOut(); window.location.href = "/" }}>
               Sign Out
             </Button>
           </div>

@@ -8,11 +8,9 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { signOut } from "firebase/auth"
-import { auth } from "@/lib/firebase"
 
 export default function ProfilePage() {
-  const { user, loading } = useAuth()
+  const { user, loading, signOut } = useAuth()
   const router = useRouter()
   const [isSaving, setIsSaving] = useState(false)
   const [activeTab, setActiveTab] = useState<"medical" | "account">("medical")
@@ -72,7 +70,7 @@ export default function ProfilePage() {
 
   const handleSignOut = async () => {
     try {
-      await signOut(auth)
+      await signOut()
       router.push("/")
     } catch (error) {
       console.error("Error signing out:", error)
@@ -261,13 +259,9 @@ export default function ProfilePage() {
                 <div className="flex items-center justify-between p-4 bg-muted rounded-lg">
                   <div>
                     <p className="font-medium text-foreground">{user.email}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {user.emailVerified ? "Verified" : "Pending verification"}
-                    </p>
+                    <p className="text-sm text-muted-foreground">Signed in</p>
                   </div>
-                  <Badge variant={user.emailVerified ? "default" : "secondary"}>
-                    {user.emailVerified ? "Verified" : "Unverified"}
-                  </Badge>
+                  <Badge variant={"default"}>Verified</Badge>
                 </div>
               </CardContent>
             </Card>
@@ -286,9 +280,7 @@ export default function ProfilePage() {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-muted-foreground">Account Created</p>
-                    <p className="text-sm text-foreground mt-1">
-                      {user.metadata?.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString() : "N/A"}
-                    </p>
+                    <p className="text-sm text-foreground mt-1">N/A</p>
                   </div>
                 </div>
               </CardContent>

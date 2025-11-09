@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts"
 import { Users, FileText, Activity, AlertCircle, Settings } from "lucide-react"
 import Link from "next/link"
@@ -92,6 +92,23 @@ export default function AdminPage() {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState("overview")
   const [selectedAssessment, setSelectedAssessment] = useState<Assessment | null>(null)
+  const [diag, setDiag] = useState<any>(null)
+  const [backend, setBackend] = useState<any>(null)
+
+  useEffect(() => {
+    const fetchDiag = async () => {
+      try {
+        const a = await fetch('/api/admin/health', { cache: 'no-store' })
+        const dj = await a.json()
+        setDiag(dj)
+      } catch {}
+      try {
+        const b = await fetch((process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:8000') + '/health', { cache: 'no-store' })
+        if (b.ok) setBackend(await b.json())
+      } catch {}
+    }
+    fetchDiag()
+  }, [])
 
   if (!user) {
     return (
@@ -143,6 +160,22 @@ export default function AdminPage() {
 
         {/* Quick Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          {/* Diagnostics */}
+          <div className="bg-white rounded-lg border border-border p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Backend Health</p>
+                <p className="text-3xl font-bold text-foreground mt-2">{backend?.ok ? 'OK' : 'ERR'}</p>
+              </div>
+              <Activity className="w-10 h-10 text-primary/20" />
+            </div>
+            <p className="text-xs text-muted-foreground mt-2 break-all">Model: {process.env.VERTEX_GEMINI_MODEL || 'gemini-2.5-pro'}</p>
+            {diag && (
+              <p className="text-xs text-muted-foreground mt-2 break-all">Firestore: {diag.firestoreWrite ? 'write-ok' : 'fail'} | Project: {diag.projectId}</p>
+            )}
+          </div>
+
+          {/* Keep original cards */}
           <div className="bg-white rounded-lg border border-border p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -151,18 +184,7 @@ export default function AdminPage() {
               </div>
               <Users className="w-10 h-10 text-primary/20" />
             </div>
-            <p className="text-sm text-muted-foreground mt-4">+2 this week</p>
-          </div>
-
-          <div className="bg-white rounded-lg border border-border p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground">Total Assessments</p>
-                <p className="text-3xl font-bold text-foreground mt-2">{totalAssessments}</p>
-              </div>
-              <FileText className="w-10 h-10 text-teal-400/20" />
-            </div>
-            <p className="text-sm text-muted-foreground mt-4">+8 this week</p>
+            <p className="text-sm text-muted-foreground mt-4">Mock metric</p>
           </div>
 
           <div className="bg-white rounded-lg border border-border p-6">
@@ -173,7 +195,7 @@ export default function AdminPage() {
               </div>
               <AlertCircle className="w-10 h-10 text-red-400/20" />
             </div>
-            <p className="text-sm text-muted-foreground mt-4">Needs immediate attention</p>
+            <p className="text-sm text-muted-foreground mt-4">Mock metric</p>
           </div>
         </div>
 

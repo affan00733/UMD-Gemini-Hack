@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "encoded-copilot-476206-n0",
+  "private_key_id": "0d65a90a8170475261677edb49e39bcb58699b22",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDUfzYjLECmnEsf\nBoMJAhi+wp/QRlRBik2xjdtz+szvqMVJwqYjNZ4IfbVQz5Afl/J7Skde7h3FxcF/\nvNK6/zkjhBmQvCgN+V8AejWmUoJaErVZ3+Yyqx4SKdL+ooVNy6H94C16unaxPQk5\nNZsu7TrrdUoBzY5T1KiD99G8wFJhtujSCYmNhkOS4WCTvHNuAZqU7rkTArqTy7QI\nAV694vHChU/OCa9kx7H1cedWxPEkYCZaPfpc+F3qHVAv1WSjw7kmjUIxAuFt+9bw\npdpyV58HojCi7yzQj43uBvZzp2AhELKhYdr3g/xd7aPlp80DmEyzzhUBWlYyq8zL\noLQ0JB7vAgMBAAECggEAH+Rnz6eYnGjgrWtgxz1VUWwMaEnl42BKgNd1lFaT43RF\nB+j63lXxvfx/9fzw+Izpi69+PrUmKsSfYfiI+B/OB5KP87UJne9LXtr4qlm/zpz4\nMuDzv68G+Frmm+jwcNibG2tF6CGMJtWuSLPO8qAQM76KuPKM5fAIyqWrCNUkiB2R\ngTUTKFQAQqFLXb5In3p+eCdUfzDsOuCYxK6mkfzaqrQapf0DeJ9+ePpZD7XdQTxi\n4AzLC9lW/nA69FyW/8aYkqMb5czKS8d4yy//HvQaXFQafnkxOYeIQQXpZkPWGfXg\nJ5SVWG1LN5lkMKNJaAsMxKBLGsDpnAZ2/cVNOjCU4QKBgQD1lkTYq5vkAVdXvQP2\nZDWcK8gymZ/EqBJfdYrOxN49P9QvxwMVnTjjO4Jhs99ZkSFZmrccZYxrmABUyDU8\ndpTQCRsOgd9X5MNyU2QbB9CInRA9K/RTNXskJ0+moTD2o9npfU0qQcmISOi+RoUA\nXmCFARNpSryHuiqgsolpt4bWUwKBgQDdgcPz5B+pNUJ19+NRrwnIagpmPUeYcAXb\nxjg4ttIyLfsBktnL6qtAm4PSafpjcNjgNHKxmZxi+H85IAL4saufRVPXNpCJACtC\ntc47iheokmENHLoaZNHyPxymOgRnrCrCILrs9jTJ8oszcO0G29zE5Uw4SHhsK0FG\no6Z29C/JdQKBgQCrTOquu1zceDcFQxmNdq6SRVO6P7/ae2V9Yk61FUrzLB+ER+uV\n2vnAPlUec0m6funlR26sBwUgU4D/ojrH9uqsBX3y65HvC+lsSFCOLjA96lhWYt9k\nXuyK9kSvtMWjc/zeyYDWldbOEhUOC8Bf1nS6sVpp2jCQ98EeIAqLS/FocwKBgQCv\nEh8kJst3W2b6AkCikOv0gQtTH1/09aVLvPE2shiUHI9lAQIvD3znBYM8zRJfghOH\nsSxtfnGCL9Gt/sUadqKksZDAapn2DjIi+brUiCKG05rtWCUnM0RUaNll8DkHD6aD\n5IaZP0cdzhuDPt+4KhHldS221mCHbfCbukCZiAo0+QKBgCyCVoHb74wa4KclDk3h\nyyH8cP76wSAaxTFjZV7DAcx+GRSjJfD7DXi8Axm9Pl+UVAXPKZYawLSwulmNNyJB\ndAGG68Sk8p1/aPIgVK3DyqTcFOAO2fZNJ4hsIAbrVQ6l7m4tqHjSBcRLEoO2jWEu\nesIcv3hlworj55yabiDr2irE\n-----END PRIVATE KEY-----\n",
+  "client_email": "sanare-admin-sa@encoded-copilot-476206-n0.iam.gserviceaccount.com",
+  "client_id": "100869695294789568390",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/sanare-admin-sa%40encoded-copilot-476206-n0.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
